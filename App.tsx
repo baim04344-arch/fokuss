@@ -1,12 +1,12 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { UserState, LifePath, Mission, AppTab } from './types.ts';
-import { PATH_METADATA, getRank } from './constants.ts';
-import Onboarding from './components/Onboarding.tsx';
-import Dashboard from './components/Dashboard.tsx';
-import Leaderboard from './components/Leaderboard.tsx';
-import Profile from './components/Profile.tsx';
-import LevelUpOverlay from './components/LevelUpOverlay.tsx';
+import { UserState, LifePath, Mission, AppTab } from './types';
+import { PATH_METADATA, getRank } from './constants';
+import Onboarding from './components/Onboarding';
+import Dashboard from './components/Dashboard';
+import Leaderboard from './components/Leaderboard';
+import Profile from './components/Profile';
+import LevelUpOverlay from './components/LevelUpOverlay';
 
 const INITIAL_STATE_TEMPLATE: UserState = {
   isLoggedIn: false,
@@ -32,7 +32,7 @@ const App: React.FC = () => {
     clickSound.current.play().catch(() => {});
   };
 
-  // Persist user database across logins
+  // Persist user database across logins to allow returning to same account
   useEffect(() => {
     if (user.isLoggedIn && user.username) {
       const allUsersRaw = localStorage.getItem('lockin_users');
@@ -120,6 +120,7 @@ const App: React.FC = () => {
       const totalXp = prev.xp + earnedXp;
       const newLevel = Math.floor(totalXp / 100) + 1;
       
+      // Level up logic with non-linear rank progression
       if (newLevel > prev.level) {
         const oldRank = getRank(prev.level);
         const newRank = getRank(newLevel);
